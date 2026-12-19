@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openstart"
+version = "1.0.0"
+description = "开源启航：检查一个仓库对贡献者的友好程度"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Mon3tr12" }]
+dependencies = []
+keywords = ["open-source", "repository-health", "contributor-experience"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+openstart = "openstart.cli:main"
+
+[tool.setuptools]
+packages = ["openstart"]
+

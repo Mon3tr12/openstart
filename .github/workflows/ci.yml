@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-self-check:
+    name: 测试与仓库自检
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Show Python version
+        run: python --version
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Run openstart self-check
+        run: python -m openstart check . --min-score 90
